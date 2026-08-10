@@ -14,6 +14,17 @@
   A live CSS gradient/dot-pattern isn't reliable across email clients (Outlook
   strips both), so the violet gradient is represented as a flat tint instead.
 
+  Section definition: every colored/white background carries a redundant
+  bgcolor="" HTML attribute alongside its CSS background-color — several
+  webmail clients (Gmail web, Yahoo, Outlook.com) silently strip inline
+  background-color styles on <td>/<table> but still honor the attribute, which
+  is why sections can render flat/white even though this looks correct in a
+  browser preview. White cards also carry a 2px border so they read as boxed
+  sections against the warm gray page background instead of blending into it.
+  Centering in the offer card is set both on the parent <td align="center">
+  and per element (text-align + align="center" on nested tables) since some
+  Outlook builds don't reliably inherit alignment from a parent cell.
+
   Responsiveness uses the fluid-hybrid technique (percentage/max-width tables,
   no media queries needed) so it renders correctly in Outlook desktop, Gmail,
   Apple Mail, and mobile mail apps alike.
@@ -46,7 +57,7 @@
 
         <!-- Header / logo -->
         <tr>
-          <td align="center" style="background-color: #000000; padding: 28px 20px; border-radius: 8px 8px 0 0;">
+          <td align="center" bgcolor="#000000" style="background-color: #000000; padding: 28px 20px; border-radius: 8px 8px 0 0;">
             <!-- REPLACE with HubSpot-hosted URL for SH_Landscape_Logo_Reversed_Digital_Only.png -->
             <img src="https://studiohawk.com/hubfs/SH_Landscape_Logo_Reversed_Digital_Only.png"
                  alt="StudioHawk"
@@ -57,7 +68,7 @@
 
         <!-- Hero (black — signature background) -->
         <tr>
-          <td style="background-color: #000000; padding: 8px 32px 40px;">
+          <td bgcolor="#000000" style="background-color: #000000; padding: 8px 32px 40px;">
             <p style="margin: 0 0 10px; font-family: Arial, Helvetica, sans-serif; font-size: 11px; font-weight: 700; color: #01FFFF; text-transform: uppercase; letter-spacing: 1.5px;">New campaign add-on</p>
             <h1 style="margin: 0 0 16px; font-family: Arial, Helvetica, sans-serif; font-size: 26px; font-weight: 700; color: #ffffff; line-height: 1.3;">Get more visibility on how you appear in AI search</h1>
             <p style="margin: 0 0 16px; font-family: Arial, Helvetica, sans-serif; font-size: 15px; line-height: 1.65; color: #e5e5e5;">
@@ -69,20 +80,20 @@
           </td>
         </tr>
 
-        <!-- Offer card (white card, inset on the black hero) -->
+        <!-- Offer card (white card, boxed, inset on the black hero) -->
         <tr>
-          <td style="background-color: #000000; padding: 0 32px 40px; border-radius: 0 0 8px 8px;">
-            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color: #ffffff; border-radius: 8px;">
+          <td bgcolor="#000000" style="background-color: #000000; padding: 0 32px 40px; border-radius: 0 0 8px 8px;">
+            <table role="presentation" width="100%" align="center" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="background-color: #ffffff; border: 2px solid #01FFFF; border-radius: 8px;">
               <tr>
-                <td align="center" style="padding: 32px 28px;">
-                  <p style="margin: 0 0 6px; font-family: Arial, Helvetica, sans-serif; font-size: 11px; font-weight: 700; color: #3DB7E9; text-transform: uppercase; letter-spacing: 1.5px;">AI Visibility Reporting</p>
-                  <p style="margin: 0 0 4px; font-family: Arial, Helvetica, sans-serif; font-size: 32px; font-weight: 700; color: #000000;">$350<span style="font-size: 16px; font-weight: 400; color: #555555;"> / month</span></p>
-                  <p style="margin: 0 0 24px; font-family: Arial, Helvetica, sans-serif; font-size: 13px; color: #777777;">Add-on to your existing retainer</p>
+                <td align="center" style="padding: 32px 28px; text-align: center;">
+                  <p style="margin: 0 0 6px; font-family: Arial, Helvetica, sans-serif; font-size: 11px; font-weight: 700; color: #3DB7E9; text-transform: uppercase; letter-spacing: 1.5px; text-align: center;">AI Visibility Reporting</p>
+                  <p style="margin: 0 0 4px; font-family: Arial, Helvetica, sans-serif; font-size: 32px; font-weight: 700; color: #000000; text-align: center;">$350<span style="font-size: 16px; font-weight: 400; color: #555555;"> / month</span></p>
+                  <p style="margin: 0 0 24px; font-family: Arial, Helvetica, sans-serif; font-size: 13px; color: #777777; text-align: center;">Add-on to your existing retainer</p>
 
                   <!-- CTA button: mailto request to Sophie with client name + email -->
-                  <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+                  <table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0" style="margin: 0 auto;">
                     <tr>
-                      <td style="background-color: #000000; border-radius: 5px;">
+                      <td bgcolor="#000000" style="background-color: #000000; border-radius: 5px;">
                         <a href="mailto:sophie@studiohawk.com?subject=AI%20Visibility%20Reporting%20Add-On%20Request&body=Hi%20Sophie%2C%0A%0AI%27d%20like%20to%20add%20AI%20Visibility%20Reporting%20(%24350%2Fmonth)%20to%20my%20campaign.%0A%0AClient%20name%3A%20{{ contact.firstname }} {{ contact.lastname }}%0AEmail%3A%20{{ contact.email }}%0A%0AThanks!"
                            target="_blank"
                            style="display: inline-block; padding: 14px 28px; font-family: Arial, Helvetica, sans-serif; font-size: 14px; font-weight: 700; color: #01FFFF; text-decoration: none; letter-spacing: 0.3px;">
@@ -92,7 +103,7 @@
                     </tr>
                   </table>
 
-                  <p style="margin: 20px 0 0; font-family: Arial, Helvetica, sans-serif; font-size: 13px; line-height: 1.6; color: #777777;">
+                  <p style="margin: 20px 0 0; font-family: Arial, Helvetica, sans-serif; font-size: 13px; line-height: 1.6; color: #777777; text-align: center;">
                     Prefer to talk it through? Speak with your SEO &amp; AI Search lead and we'll add it straight to your next monthly invoice.
                   </p>
                 </td>
@@ -104,7 +115,7 @@
         <!-- Agency award callout (pale violet tint band) -->
         <tr>
           <td style="background-color: #F5F4F2; padding: 0 32px 24px;">
-            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color: #ADBAFF; border-radius: 8px;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#ADBAFF" style="background-color: #ADBAFF; border: 2px solid #000000; border-radius: 8px;">
               <tr>
                 <td style="padding: 24px 28px;">
                   <p style="margin: 0 0 8px; font-family: Arial, Helvetica, sans-serif; font-size: 11px; font-weight: 700; color: #000000; text-transform: uppercase; letter-spacing: 1.5px;">Agency news</p>
@@ -121,7 +132,7 @@
         <!-- Blog callout -->
         <tr>
           <td style="background-color: #F5F4F2; padding: 0 32px 24px;">
-            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color: #ffffff; border-radius: 8px; overflow: hidden;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="background-color: #ffffff; border: 2px solid #000000; border-radius: 8px; overflow: hidden;">
               <tr>
                 <td style="padding: 0; line-height: 0; font-size: 0;">
                   <a href="https://studiohawk.com/blog/how-to-win-visibility-in-chatgpt-gemini-ai-overviews" target="_blank" style="display: block; line-height: 0; font-size: 0;">
@@ -145,7 +156,7 @@
                   </p>
                   <table role="presentation" cellpadding="0" cellspacing="0" border="0">
                     <tr>
-                      <td style="background-color: #3DB7E9; border-radius: 5px;">
+                      <td bgcolor="#3DB7E9" style="background-color: #3DB7E9; border-radius: 5px;">
                         <a href="https://studiohawk.com/blog/how-to-win-visibility-in-chatgpt-gemini-ai-overviews"
                            target="_blank"
                            style="display: inline-block; padding: 12px 22px; font-family: Arial, Helvetica, sans-serif; font-size: 13px; font-weight: 700; color: #ffffff; text-decoration: none; letter-spacing: 0.3px;">
@@ -163,7 +174,7 @@
         <!-- Hawk Academy callout -->
         <tr>
           <td style="background-color: #F5F4F2; padding: 0 32px 40px; border-radius: 0 0 8px 8px;">
-            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color: #ffffff; border-radius: 8px;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="background-color: #ffffff; border: 2px solid #000000; border-radius: 8px;">
               <tr>
                 <td style="padding: 24px 28px;">
                   <p style="margin: 0 0 8px; font-family: Arial, Helvetica, sans-serif; font-size: 11px; font-weight: 700; color: #3DB7E9; text-transform: uppercase; letter-spacing: 1.5px;">Hawk Academy &middot; Free training</p>
@@ -173,7 +184,7 @@
                   </p>
                   <table role="presentation" cellpadding="0" cellspacing="0" border="0">
                     <tr>
-                      <td style="background-color: #000000; border-radius: 5px;">
+                      <td bgcolor="#000000" style="background-color: #000000; border-radius: 5px;">
                         <a href="https://hawkacademy.co/"
                            target="_blank"
                            style="display: inline-block; padding: 12px 22px; font-family: Arial, Helvetica, sans-serif; font-size: 13px; font-weight: 700; color: #01FFFF; text-decoration: none; letter-spacing: 0.3px;">
@@ -190,7 +201,7 @@
 
         <!-- Footer (black — signature banner style) -->
         <tr>
-          <td align="center" style="background-color: #000000; padding: 28px 20px; border-radius: 8px;">
+          <td align="center" bgcolor="#000000" style="background-color: #000000; padding: 28px 20px; border-radius: 8px;">
             <p style="margin: 0 0 10px; font-family: Arial, Helvetica, sans-serif; font-size: 12px; line-height: 1.6; color: #999999;">
               StudioHawk US &mdash; 505 North Angier Ave NE, Atlanta, GA 30308 &mdash; (470) 300-1255
             </p>
