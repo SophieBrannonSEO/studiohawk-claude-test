@@ -1,0 +1,193 @@
+<!--
+  AI Visibility Reporting — campaign add-on email blast
+  Paste into HubSpot's "Source code" editor (custom HTML module or coded email body).
+  No <html>/<head>/<body>/<style> tags — matches this repo's existing HubSpot module
+  convention (see email-blog-cards.html) and keeps HubSpot's own template shell intact.
+
+  Responsiveness uses the fluid-hybrid technique (percentage/max-width tables,
+  no media queries needed) so it renders correctly in Outlook desktop, Gmail,
+  Apple Mail, and mobile mail apps alike.
+
+  BEFORE SENDING — replace these placeholders:
+  1. Logo image src below (search "REPLACE") with the StudioHawk logo hosted in
+     HubSpot's File Manager (recommend SH_Landscape_Logo_Colour.png on this light layout).
+  2. Confirm the {{ contact.firstname }} / {{ contact.lastname }} / {{ contact.email }}
+     personalization tokens resolve correctly for this contact list before sending —
+     they populate the client's name and email into the mailto request to Sophie.
+-->
+
+<!-- Preheader (hidden preview text) -->
+<div style="display:none; max-height:0; overflow:hidden; mso-hide:all; font-size:1px; line-height:1px; color:#f2f2f2;">
+  New: see exactly how you show up in ChatGPT, Perplexity, and AI Overviews.
+</div>
+
+<!-- Email wrapper -->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color: #f2f2f2;">
+  <tr>
+    <td align="center" style="padding: 40px 16px;">
+
+      <!-- Container: 620px max width -->
+      <table role="presentation" width="620" cellpadding="0" cellspacing="0" border="0" style="max-width: 620px; width: 100%;">
+
+        <!-- Header / logo -->
+        <tr>
+          <td align="center" style="background-color: #ffffff; padding: 28px 20px; border-radius: 8px 8px 0 0;">
+            <!-- REPLACE with HubSpot-hosted logo URL, e.g. https://studiohawk.com/hubfs/StudioHawk-Logo.png -->
+            <img src="https://studiohawk.com/hubfs/StudioHawk-Logo.png"
+                 alt="StudioHawk"
+                 width="160"
+                 style="display: block; width: 160px; max-width: 160px; height: auto; border: 0;" />
+          </td>
+        </tr>
+
+        <!-- Hero -->
+        <tr>
+          <td style="background-color: #ffffff; padding: 8px 32px 32px;">
+            <p style="margin: 0 0 10px; font-family: Arial, Helvetica, sans-serif; font-size: 11px; font-weight: 700; color: #FF6200; text-transform: uppercase; letter-spacing: 1.5px;">New campaign add-on</p>
+            <h1 style="margin: 0 0 16px; font-family: Arial, Helvetica, sans-serif; font-size: 26px; font-weight: 700; color: #111111; line-height: 1.3;">Get more visibility on how you appear in AI search</h1>
+            <p style="margin: 0 0 16px; font-family: Arial, Helvetica, sans-serif; font-size: 15px; line-height: 1.65; color: #555555;">
+              We've added new tools to our stack — including PEEC AI — so we can track exactly how your brand shows up in ChatGPT, Claude, Perplexity, Google's AI Mode, AI Overviews, and more.
+            </p>
+            <p style="margin: 0; font-family: Arial, Helvetica, sans-serif; font-size: 15px; line-height: 1.65; color: #555555;">
+              Now you can get direct access to that data — plus the custom reports and strategy we build from it — through our newest campaign add-on.
+            </p>
+          </td>
+        </tr>
+
+        <!-- Offer card -->
+        <tr>
+          <td style="background-color: #ffffff; padding: 0 32px 32px;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color: #fafafa; border: 1px solid #e2e2e2; border-radius: 8px;">
+              <tr>
+                <td align="center" style="padding: 32px 28px;">
+                  <p style="margin: 0 0 6px; font-family: Arial, Helvetica, sans-serif; font-size: 11px; font-weight: 700; color: #FF6200; text-transform: uppercase; letter-spacing: 1.5px;">AI Visibility Reporting</p>
+                  <p style="margin: 0 0 4px; font-family: Arial, Helvetica, sans-serif; font-size: 32px; font-weight: 700; color: #111111;">$350<span style="font-size: 16px; font-weight: 400; color: #555555;"> / month</span></p>
+                  <p style="margin: 0 0 24px; font-family: Arial, Helvetica, sans-serif; font-size: 13px; color: #777777;">Add-on to your existing retainer</p>
+
+                  <!-- CTA button: mailto request to Sophie with client name + email -->
+                  <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+                    <tr>
+                      <td style="background-color: #FF6200; border-radius: 5px;">
+                        <a href="mailto:sophie@studiohawk.com?subject=AI%20Visibility%20Reporting%20Add-On%20Request&body=Hi%20Sophie%2C%0A%0AI%27d%20like%20to%20add%20AI%20Visibility%20Reporting%20(%24350%2Fmonth)%20to%20my%20campaign.%0A%0AClient%20name%3A%20{{ contact.firstname }} {{ contact.lastname }}%0AEmail%3A%20{{ contact.email }}%0A%0AThanks!"
+                           target="_blank"
+                           style="display: inline-block; padding: 14px 28px; font-family: Arial, Helvetica, sans-serif; font-size: 14px; font-weight: 700; color: #ffffff; text-decoration: none; letter-spacing: 0.3px;">
+                          Request This Add-On
+                        </a>
+                      </td>
+                    </tr>
+                  </table>
+
+                  <p style="margin: 20px 0 0; font-family: Arial, Helvetica, sans-serif; font-size: 13px; line-height: 1.6; color: #777777;">
+                    Prefer to talk it through? Speak with your SEO &amp; AI Search lead and we'll add it straight to your next monthly invoice.
+                  </p>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <!-- Agency award callout -->
+        <tr>
+          <td style="background-color: #ffffff; padding: 0 32px 32px;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color: #FFF4EC; border-radius: 8px;">
+              <tr>
+                <td style="padding: 24px 28px;">
+                  <p style="margin: 0 0 8px; font-family: Arial, Helvetica, sans-serif; font-size: 11px; font-weight: 700; color: #FF6200; text-transform: uppercase; letter-spacing: 1.5px;">Agency news</p>
+                  <h3 style="margin: 0 0 8px; font-family: Arial, Helvetica, sans-serif; font-size: 18px; font-weight: 700; color: #111111;">Sophie Brannon named Agency Leader of the Year</h3>
+                  <p style="margin: 0; font-family: Arial, Helvetica, sans-serif; font-size: 14px; line-height: 1.6; color: #555555;">
+                    Our co-founder just took home Agency Leader of the Year at this year's US Agency Awards. We might be biased, but the trophy isn't.
+                  </p>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <!-- Blog callout -->
+        <tr>
+          <td style="background-color: #ffffff; padding: 0 32px 32px;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color: #ffffff; border: 1px solid #e2e2e2; border-radius: 8px; overflow: hidden;">
+              <tr>
+                <td style="padding: 0; line-height: 0; font-size: 0;">
+                  <a href="https://studiohawk.com/blog/how-to-win-visibility-in-chatgpt-gemini-ai-overviews" target="_blank" style="display: block; line-height: 0; font-size: 0;">
+                    <img src="https://studiohawk.com/hubfs/SH_BLOG_IMAGES%20%286%29-1.png"
+                         alt="How to Win Visibility in ChatGPT, Gemini & AI Overviews"
+                         width="100%"
+                         style="display: block; width: 100%; height: auto; border: 0;" />
+                  </a>
+                </td>
+              </tr>
+              <tr>
+                <td style="padding: 22px 24px 26px;">
+                  <p style="margin: 0 0 8px; font-family: Arial, Helvetica, sans-serif; font-size: 10px; font-weight: 700; color: #FF6200; text-transform: uppercase; letter-spacing: 1.2px;">Fresh on the blog</p>
+                  <h3 style="margin: 0 0 10px; font-family: Arial, Helvetica, sans-serif; font-size: 17px; font-weight: 700; line-height: 1.4; color: #111111;">
+                    <a href="https://studiohawk.com/blog/how-to-win-visibility-in-chatgpt-gemini-ai-overviews" target="_blank" style="color: #111111; text-decoration: none;">
+                      How to win visibility in ChatGPT, Gemini &amp; AI Overviews
+                    </a>
+                  </h3>
+                  <p style="margin: 0 0 18px; font-family: Arial, Helvetica, sans-serif; font-size: 14px; line-height: 1.6; color: #555555;">
+                    The playbook for showing up when the answer comes from an LLM instead of a blue link.
+                  </p>
+                  <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+                    <tr>
+                      <td style="background-color: #FF6200; border-radius: 5px;">
+                        <a href="https://studiohawk.com/blog/how-to-win-visibility-in-chatgpt-gemini-ai-overviews"
+                           target="_blank"
+                           style="display: inline-block; padding: 12px 22px; font-family: Arial, Helvetica, sans-serif; font-size: 13px; font-weight: 700; color: #ffffff; text-decoration: none; letter-spacing: 0.3px;">
+                          Read Article &rarr;
+                        </a>
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <!-- Hawk Academy callout -->
+        <tr>
+          <td style="background-color: #ffffff; padding: 0 32px 40px; border-radius: 0 0 8px 8px;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color: #fafafa; border: 1px solid #e2e2e2; border-radius: 8px;">
+              <tr>
+                <td style="padding: 24px 28px;">
+                  <p style="margin: 0 0 8px; font-family: Arial, Helvetica, sans-serif; font-size: 11px; font-weight: 700; color: #FF6200; text-transform: uppercase; letter-spacing: 1.5px;">Hawk Academy &middot; Free training</p>
+                  <h3 style="margin: 0 0 8px; font-family: Arial, Helvetica, sans-serif; font-size: 18px; font-weight: 700; color: #111111;">Learn it yourself, free</h3>
+                  <p style="margin: 0 0 18px; font-family: Arial, Helvetica, sans-serif; font-size: 14px; line-height: 1.6; color: #555555;">
+                    We've just updated Hawk Academy with new modules on AI Search Optimization and Digital PR. No cost, no catch — just training built by our specialists.
+                  </p>
+                  <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+                    <tr>
+                      <td style="background-color: #111111; border-radius: 5px;">
+                        <a href="https://hawkacademy.co/"
+                           target="_blank"
+                           style="display: inline-block; padding: 12px 22px; font-family: Arial, Helvetica, sans-serif; font-size: 13px; font-weight: 700; color: #ffffff; text-decoration: none; letter-spacing: 0.3px;">
+                          Start Learning &rarr;
+                        </a>
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <!-- Footer -->
+        <tr>
+          <td align="center" style="padding: 28px 20px 0;">
+            <p style="margin: 0 0 10px; font-family: Arial, Helvetica, sans-serif; font-size: 12px; line-height: 1.6; color: #999999;">
+              StudioHawk US &mdash; 505 North Angier Ave NE, Atlanta, GA 30308 &mdash; (470) 300-1255
+            </p>
+            <p style="margin: 0; font-family: Arial, Helvetica, sans-serif; font-size: 12px; line-height: 1.6; color: #999999;">
+              <a href="{{ unsubscribe_link }}" style="color: #999999; text-decoration: underline;">Unsubscribe</a>
+              &nbsp;&middot;&nbsp;
+              <a href="{{ unsubscribe_link_all }}" style="color: #999999; text-decoration: underline;">Unsubscribe from all emails</a>
+            </p>
+          </td>
+        </tr>
+
+      </table>
+    </td>
+  </tr>
+</table>
