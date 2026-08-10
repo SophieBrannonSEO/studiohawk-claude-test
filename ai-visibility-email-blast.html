@@ -21,23 +21,14 @@
   BEFORE SENDING — replace these placeholders:
   1. Logo image src below (search "REPLACE") with SH_Landscape_Logo_Reversed_Digital_Only.png
      hosted in HubSpot's File Manager (white/aqua logo — sits on the black header).
-  2. "Request This Add-On" button href (search "REPLACE") with the live URL of the
-     HubSpot form/landing page described below.
+  2. Confirm the {{ contact.firstname }} / {{ contact.lastname }} / {{ contact.email }}
+     personalization tokens resolve correctly for this contact list before sending —
+     they populate the client's name and email into the mailto request to Sophie.
 
-  THE "REQUEST THIS ADD-ON" BUTTON — set up required in HubSpot first:
-  Email HTML can't run JavaScript, so a HubSpot form can't be embedded inline in
-  the email itself — the button instead links out to a page that hosts the form.
-  1. Build a HubSpot form (Marketing > Lead Capture > Forms) with fields: First
-     name, Last name, Email (all auto-required). Name the form internally
-     "AI Visibility Reporting Add-On Request" so submissions are easy to find.
-  2. Under the form's Options tab, add sophie@studiohawk.com as a form notification
-     recipient — this replaces the old mailto and alerts Sophie automatically on
-     every submission, with the submitter's name and email attached.
-  3. Embed that form on a HubSpot landing page (e.g. studiohawk.com/ai-visibility-add-on)
-     and paste that page's live URL into the button href below.
-  4. Because the recipient is a known HubSpot contact (tracked via the email click),
-     the form will typically pre-fill their name/email automatically — no extra
-     URL parameters needed.
+  THE "REQUEST THIS ADD-ON" BUTTON: a one-click mailto link, not a form — lower
+  friction for the customer (no page load, no form fields to fill in), but it
+  requires the recipient to have a default mail client configured, and Sophie
+  gets each request as an individual email rather than a structured record.
 -->
 
 <!-- Preheader (hidden preview text) -->
@@ -88,12 +79,11 @@
                   <p style="margin: 0 0 4px; font-family: Arial, Helvetica, sans-serif; font-size: 32px; font-weight: 700; color: #000000;">$350<span style="font-size: 16px; font-weight: 400; color: #555555;"> / month</span></p>
                   <p style="margin: 0 0 24px; font-family: Arial, Helvetica, sans-serif; font-size: 13px; color: #777777;">Add-on to your existing retainer</p>
 
-                  <!-- CTA button: links to the HubSpot form landing page (see setup notes at top of file) -->
+                  <!-- CTA button: mailto request to Sophie with client name + email -->
                   <table role="presentation" cellpadding="0" cellspacing="0" border="0">
                     <tr>
                       <td style="background-color: #000000; border-radius: 5px;">
-                        <!-- REPLACE with the live URL of your HubSpot form/landing page -->
-                        <a href="https://studiohawk.com/ai-visibility-add-on"
+                        <a href="mailto:sophie@studiohawk.com?subject=AI%20Visibility%20Reporting%20Add-On%20Request&body=Hi%20Sophie%2C%0A%0AI%27d%20like%20to%20add%20AI%20Visibility%20Reporting%20(%24350%2Fmonth)%20to%20my%20campaign.%0A%0AClient%20name%3A%20{{ contact.firstname }} {{ contact.lastname }}%0AEmail%3A%20{{ contact.email }}%0A%0AThanks!"
                            target="_blank"
                            style="display: inline-block; padding: 14px 28px; font-family: Arial, Helvetica, sans-serif; font-size: 14px; font-weight: 700; color: #01FFFF; text-decoration: none; letter-spacing: 0.3px;">
                           Request This Add-On
@@ -103,7 +93,7 @@
                   </table>
 
                   <p style="margin: 20px 0 0; font-family: Arial, Helvetica, sans-serif; font-size: 13px; line-height: 1.6; color: #777777;">
-                    Submitting the form notifies your account team instantly — or prefer to talk it through? Speak with your SEO &amp; AI Search lead and we'll add it straight to your next monthly invoice.
+                    Prefer to talk it through? Speak with your SEO &amp; AI Search lead and we'll add it straight to your next monthly invoice.
                   </p>
                 </td>
               </tr>
